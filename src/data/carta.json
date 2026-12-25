@@ -1,0 +1,115 @@
+{
+  "guardada": "25/12/26",
+  "menu": [
+    {
+      "nombre": "Café o cortado chico",
+      "precio": 3500
+    },
+    {
+      "nombre": "Café o cortado Jarrita",
+      "precio": 3800
+    },
+    {
+      "nombre": "Capuchino Chico",
+      "precio": 4000
+    },
+    {
+      "nombre": "Capuchino Grande",
+      "precio": 5500
+    },
+    {
+      "nombre": "Café con Leche",
+      "precio": 4200
+    },
+    {
+      "nombre": "Café Doble",
+      "precio": 4200
+    },
+    {
+      "nombre": "Remo",
+      "precio": 5000
+    },
+    {
+      "nombre": "Jugo de Naranja chico",
+      "precio": 3500
+    },
+    {
+      "nombre": "Jugo de Naranja grande",
+      "precio": 5500
+    },
+    {
+      "nombre": "Licuado",
+      "precio": 6000
+    },
+    {
+      "nombre": "Yogurt casero con granola",
+      "precio": 7000
+    },
+    {
+      "nombre": "Yogurt casero con granola mas infusion",
+      "precio": 10000
+    },
+    {
+      "nombre": "Licuado banana - frutilla",
+      "precio": 7500
+    }
+  ],
+  "promos": [
+    {
+      "nombre": "Infusión Doble con 2 Facturas",
+      "precio": 5500
+    },
+    {
+      "nombre": "Infusión Doble con Tostadas con queso Y mermelada",
+      "precio": 8000
+    },
+    {
+      "nombre": "Infusión Doble con Tostadas con queso O mermelada",
+      "precio": 7500
+    },
+    {
+      "nombre": "Infusión Doble con Tostadas con queso Y mermelada mas Jugo de Naranja",
+      "precio": 9500
+    },
+    {
+      "nombre": "Capuchino con 2 Facturas",
+      "precio": 7000
+    },
+    {
+      "nombre": "Remo con 2 Facturas",
+      "precio": 7000
+    },
+    {
+      "nombre": "Infusión con medio Tostado",
+      "precio": 9800
+    },
+    {
+      "nombre": "Tostado Entero",
+      "precio": 12000
+    },
+    {
+      "nombre": "Facturas c/u",
+      "precio": 1000
+    },
+    {
+      "nombre": "Gaseosas",
+      "precio": 3500
+    },
+    {
+      "nombre": "Cerveza lata Quilmes",
+      "precio": 4000
+    },
+    {
+      "nombre": "Infusión Doble con Tostadas y Huevo Revuelto",
+      "precio": 7500
+    },
+    {
+      "nombre": "Medialunas con J. y Q.",
+      "precio": 2500
+    },
+    {
+      "nombre": "infusión doble tostadas huevos revueltos y queso crema",
+      "precio": 9800
+    }
+  ]
+}

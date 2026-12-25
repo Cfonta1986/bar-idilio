@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.ssr/
+
+# Entorno y archivos locales
+.env
+.env.*
+.vercel/
+*.log
+.DS_Store
+Thumbs.db

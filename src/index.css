@@ -1,0 +1,62 @@
+@import "@fontsource/londrina-solid/latin-900.css";
+@import "@fontsource-variable/jost/wght.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Margen lateral de todo el sitio: 20 px en 320, 24 px desde 390 y 32 px desde tablet. */
+  :root { --margen: max(clamp(1.25rem, 6.2vw, 1.5rem), env(safe-area-inset-left), env(safe-area-inset-right)); }
+  @screen md { :root { --margen: 2rem; } }
+  /* manipulation: el doble toque no hace zoom; con dos dedos sigue funcionando. */
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; touch-action: manipulation; }
+  body { @apply bg-pizarra font-sans text-lg leading-normal text-pizarra antialiased; }
+  section[id] { scroll-margin-top: 4rem; }
+  /* Encabezado más índice de la carta, que quedan fijos arriba. */
+  section[data-parte] { scroll-margin-top: 9.25rem; }
+  h1, h2, h3 { @apply font-mural text-balance; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  ::selection { @apply bg-silla text-white; }
+}
+
+@layer components {
+  .contenedor { @apply mx-auto max-w-7xl; padding-inline: var(--margen); }
+  /* Ocupa todo el ancho de la pantalla dentro de un .contenedor. */
+  .a-sangre { margin-inline: calc(var(--margen) * -1); padding-inline: var(--margen); }
+
+  .visor { @apply m-0 h-[100dvh] max-h-none w-screen max-w-none bg-pizarra/95 p-0 text-white; overscroll-behavior: contain; touch-action: pinch-zoom; }
+  .visor::backdrop { background: transparent; }
+  /* Entra completa en el espacio libre, sin agrandarla más de 1,75 veces: después se ve borrosa. */
+  .visor-foto { @apply h-auto rounded-chapa; width: min(100%, calc(var(--ancho) * 1.75px), calc((100dvh - 10.75rem) * var(--ancho) / var(--alto))); }
+
+  .boton { @apply inline-flex min-h-[3.25rem] whitespace-nowrap items-center justify-center gap-2.5 rounded-chapa px-6 text-lg font-semibold transition-[background-color,color,transform] duration-300 ease-suave active:scale-[0.97]; }
+  .boton-rojo { @apply boton bg-silla text-white hover:bg-silla-oscura; }
+  .boton-blanco { @apply boton bg-white text-pizarra hover:bg-machimbre-linea; }
+  .boton-linea { @apply boton border-2 border-white/70 text-white hover:bg-white hover:text-pizarra; }
+
+  /* Tablas verticales, como la pared blanca del salón. */
+  .machimbre { @apply bg-machimbre; background-image: repeating-linear-gradient(90deg, transparent 0 118px, theme("colors.machimbre.linea") 118px 120px); }
+  .marco { @apply block w-full border-[6px] border-pizarra bg-pizarra; box-shadow: 0 14px 24px -12px rgb(0 0 0 / 0.55); }
+}
+
+@layer utilities {
+  .sin-barra { scrollbar-width: none; }
+  .sin-barra::-webkit-scrollbar { display: none; }
+}
+
+/* La planta: sin JavaScript o con movimiento reducido se ve ya crecida. */
+@media (prefers-reduced-motion: no-preference) {
+  .con-js .planta .tallo { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .con-js .planta .brote { transform: scale(0); }
+  .planta.crece .tallo { animation: tallo 1.9s cubic-bezier(0.45, 0.05, 0.3, 1) var(--espera, 0s) forwards; }
+  .planta.crece .brote { animation: brote 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--espera, 0s) + var(--orden) * 1.6s + 0.1s) forwards; }
+  .visor[open] { animation: aparece 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+  .visor-foto { animation: acerca 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  .entra { animation: entra 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--espera, 0s) backwards; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@keyframes tallo { to { stroke-dashoffset: 0; } }
+@keyframes brote { to { transform: scale(1); } }
+@keyframes aparece { from { opacity: 0; } }
+@keyframes acerca { from { transform: scale(0.94); opacity: 0; } }
+@keyframes entra { from { transform: translateY(1.5rem); opacity: 0; } }
